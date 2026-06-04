@@ -1,0 +1,530 @@
+/* ============================================================
+   App.css - Styling Aplikasi Absensi Pengumpulan Laptop
+   Desain: Modern, Bersih, Responsive
+   Warna Utama: Biru | Hijau = Sudah | Merah = Belum
+   ============================================================ */
+
+/* ── IMPORT FONT ── */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+/* ── CSS VARIABLES (Warna & Ukuran) ── */
+:root {
+  --biru-utama: #2563eb;
+  --biru-muda: #dbeafe;
+  --biru-gelap: #1d4ed8;
+  --biru-hover: #1e40af;
+
+  --hijau: #16a34a;
+  --hijau-muda: #dcfce7;
+  --hijau-teks: #15803d;
+
+  --merah: #dc2626;
+  --merah-muda: #fee2e2;
+  --merah-teks: #b91c1c;
+
+  --abu-gelap: #1e293b;
+  --abu-sedang: #475569;
+  --abu-muda: #94a3b8;
+  --abu-border: #e2e8f0;
+  --putih: #ffffff;
+  --bg-halaman: #f1f5f9;
+
+  --radius-kecil: 8px;
+  --radius-sedang: 12px;
+  --radius-besar: 16px;
+  --radius-bulat: 50px;
+
+  --shadow-ringan: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sedang: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-kuat: 0 10px 25px -3px rgba(37, 99, 235, 0.15),
+    0 4px 6px -2px rgba(37, 99, 235, 0.08);
+}
+
+/* ── RESET & BASE ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--bg-halaman);
+  color: var(--abu-gelap);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── APP WRAPPER ── */
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, var(--biru-utama) 0%, var(--biru-gelap) 100%);
+  color: var(--putih);
+  text-align: center;
+  padding: 48px 24px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efek lingkaran dekorasi di header */
+.header::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  width: 160px;
+  height: 160px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 50%;
+}
+
+.header-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.header-title {
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.header-subtitle {
+  font-size: 14px;
+  opacity: 0.82;
+  font-weight: 400;
+}
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--abu-gelap);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-icon {
+  font-size: 20px;
+}
+
+/* ── STATISTIK ── */
+.statistik-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--putih);
+  border-radius: var(--radius-besar);
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-ringan);
+  border: 1px solid var(--abu-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sedang);
+}
+
+.stat-total {
+  border-top: 4px solid var(--biru-utama);
+}
+
+.stat-sudah {
+  border-top: 4px solid var(--hijau);
+}
+
+.stat-belum {
+  border-top: 4px solid var(--merah);
+}
+
+.stat-angka {
+  display: block;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-total .stat-angka {
+  color: var(--biru-utama);
+}
+
+.stat-sudah .stat-angka {
+  color: var(--hijau);
+}
+
+.stat-belum .stat-angka {
+  color: var(--merah);
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--abu-sedang);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ── FORM SECTION ── */
+.form-section {
+  background: var(--putih);
+  border-radius: var(--radius-besar);
+  padding: 28px;
+  box-shadow: var(--shadow-ringan);
+  border: 1px solid var(--abu-border);
+}
+
+/* Grid 2 kolom untuk form */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* Kelas form-group-full membuat elemen mengisi 2 kolom */
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--abu-sedang);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.form-input {
+  padding: 11px 14px;
+  border: 1.5px solid var(--abu-border);
+  border-radius: var(--radius-kecil);
+  font-size: 14px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--abu-gelap);
+  background: #f8fafc;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--biru-utama);
+  background: var(--putih);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-input::placeholder {
+  color: var(--abu-muda);
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+/* ── TOMBOL TAMBAH DATA ── */
+.btn-tambah {
+  display: block;
+  width: 100%;
+  padding: 13px 24px;
+  background: linear-gradient(135deg, var(--biru-utama), var(--biru-gelap));
+  color: var(--putih);
+  border: none;
+  border-radius: var(--radius-kecil);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  letter-spacing: 0.2px;
+}
+
+.btn-tambah:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+}
+
+.btn-tambah:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+/* ── CARD SECTION ── */
+.card-section {
+  background: var(--putih);
+  border-radius: var(--radius-besar);
+  padding: 28px;
+  box-shadow: var(--shadow-ringan);
+  border: 1px solid var(--abu-border);
+}
+
+/* CSS Grid untuk daftar card - responsive otomatis */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--putih);
+  border: 1.5px solid var(--abu-border);
+  border-radius: var(--radius-sedang);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+  cursor: default;
+}
+
+/* Efek hover pada card */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-kuat);
+  border-color: var(--biru-muda);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  background: linear-gradient(135deg, #f8faff, #eef4ff);
+  border-bottom: 1px solid var(--abu-border);
+}
+
+/* Lingkaran inisial nama */
+.card-avatar {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  background: linear-gradient(135deg, var(--biru-utama), var(--biru-gelap));
+  color: var(--putih);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.card-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-nama {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--abu-gelap);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-kelas {
+  font-size: 12px;
+  color: var(--abu-muda);
+  font-weight: 500;
+}
+
+.card-no-absen {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--biru-utama);
+  background: var(--biru-muda);
+  padding: 4px 10px;
+  border-radius: var(--radius-bulat);
+  white-space: nowrap;
+}
+
+.card-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-info-icon {
+  font-size: 16px;
+}
+
+.card-info-text {
+  font-size: 13px;
+  color: var(--abu-sedang);
+  font-weight: 500;
+}
+
+/* ── BADGE STATUS ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-bulat);
+  font-size: 12px;
+  font-weight: 700;
+  width: fit-content;
+}
+
+/* Hijau = Sudah Mengumpulkan */
+.badge-sudah {
+  background: var(--hijau-muda);
+  color: var(--hijau-teks);
+}
+
+/* Merah = Belum Mengumpulkan */
+.badge-belum {
+  background: var(--merah-muda);
+  color: var(--merah-teks);
+}
+
+/* ── CARD FOOTER ── */
+.card-footer {
+  padding: 8px 16px;
+  background: #f8fafc;
+  border-top: 1px solid var(--abu-border);
+  font-size: 11px;
+  color: var(--abu-muda);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--abu-muda);
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--abu-gelap);
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  padding: 20px 24px;
+  font-size: 13px;
+}
+
+/* ── RESPONSIVE: TABLET (max 768px) ── */
+@media (max-width: 768px) {
+  .statistik-section {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 16px 12px;
+  }
+
+  .stat-angka {
+    font-size: 28px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group-full {
+    grid-column: 1;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── RESPONSIVE: HP KECIL (max 480px) ── */
+@media (max-width: 480px) {
+  .header {
+    padding: 32px 16px 28px;
+  }
+
+  .main-content {
+    padding: 20px 14px;
+    gap: 20px;
+  }
+
+  .form-section,
+  .card-section {
+    padding: 20px 16px;
+  }
+
+  .statistik-section {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 14px 8px;
+  }
+
+  .stat-angka {
+    font-size: 24px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+}
